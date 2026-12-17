@@ -113,7 +113,11 @@ export default function App(){
       <h4>Palpite</h4>
 
       <div className={styles.guess}>
-        <Input autoFocus maxLength={1} placeholder="?" value={letter} onChange={(e) => setLetter(e.target.value)}/>
+        <Input autoFocus maxLength={1} placeholder="?" value={letter} onChange={(e) => setLetter(e.target.value)} onKeyDown={(e) => {
+          if(e.key === "Enter"){
+            handleConfirm()
+          }
+        }}/>
         <Button title="Confirmar" onClick={handleConfirm}/>
       </div>
 
